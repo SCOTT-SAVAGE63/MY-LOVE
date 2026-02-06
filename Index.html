@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Luna 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            touch-action: pan-y;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        /* Photo Background */
+        .photo-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+            z-index: -2;
+        }
+
+        .photo-background.active {
+            opacity: 1;
+        }
+
+        .photo-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: -1;
+        }
+
+        /* Sections */
+        section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        section.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Birthday Section */
+        #birthday-section {
+            z-index: 10;
+        }
+
+        .birthday-container {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .birthday-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ff1744, #ff4569, #ffb3c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 23, 68, 0.5);
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .birthday-subtitle {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #ffb3c1;
+            margin-bottom: 2rem;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        .birthday-message {
+            font-size: clamp(1.1rem, 3vw, 1.8rem);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeSlideIn 2s ease forwards 1s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .secret-hint {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #ff4569;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: pulse 2s ease-in-out infinite, fadeIn 3s ease forwards 2s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Floating Elements */
+        .floating-emoji {
+            position: fixed;
+            font-size: clamp(2rem, 5vw, 3rem);
+            opacity: 0.7;
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 5;
+            animation: float 4s ease-in-out infinite;
+            transition: all 0.3s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .floating-emoji:active {
+            transform: scale(1.3);
+        }
+
+        .floating-emoji.secret {
+            animation: float 4s ease-in-out infinite, glow 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 23, 68, 0.8));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(-5deg); }
+            75% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 23, 68, 0.8)); }
+            50% { filter: drop-shadow(0 0 20px rgba(255, 23, 68, 1)); }
+        }
+
+        /* Floating Photos */
+        .floating-photo {
+            position: fixed;
+            width: clamp(80px, 15vw, 120px);
+            height: clamp(80px, 15vw, 120px);
+            border-radius: 15px;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 4;
+            border: 3px solid rgba(255, 23, 68, 0.5);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            animation: floatPhoto 6s ease-in-out infinite;
+            transition: all 0.3s ease;
+            filter: brightness(0.7);
+        }
+
+        .floating-photo:hover,
+        .floating-photo:active {
+            transform: scale(1.15);
+            filter: brightness(1);
+            border-color: #ff1744;
+            box-shadow: 0 8px 30px rgba(255, 23, 68, 0.6);
+        }
+
+        @keyframes floatPhoto {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(2deg); }
+            66% { transform: translateY(-15px) rotate(-2deg); }
+        }
+
+        /* Intro Section (Valentine's) */
+        #intro-section {
+            z-index: 10;
+        }
+
+        .intro-text {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeSlideIn 1.5s ease forwards;
+            padding: 0 15px;
+        }
+
+        /* Question Section */
+        #question-section {
+            z-index: 10;
+        }
+
+        .question-container {
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .main-question {
+            font-size: clamp(2rem, 6vw, 4rem);
+            margin-bottom: 3rem;
+            color: #ff1744;
+            text-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+            animation: heartbeat 1.5s ease-in-out infinite;
+            line-height: 1.3;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .button-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        button {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-width: 140px;
+        }
+
+        #yes-btn {
+            background: linear-gradient(135deg, #ff1744, #ff4569);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 23, 68, 0.4);
+            animation: wiggle 0.5s ease-in-out infinite;
+        }
+
+        #yes-btn:active {
+            transform: scale(1.15);
+            box-shadow: 0 8px 30px rgba(255, 23, 68, 0.6);
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        #no-btn {
+            background: #333;
+            color: #fff;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        /* Hearts Animation */
+        .heart {
+            position: fixed;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatHeart 4s ease-in-out infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Reveal Section */
+        #reveal-section {
+            z-index: 10;
+            justify-content: flex-start;
+            padding-top: 5vh;
+        }
+
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 8;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y));
+                opacity: 0;
+            }
+        }
+
+        .reveal-message {
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem 1.5rem;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+        }
+
+        .reveal-message h1 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: #ff1744;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+            line-height: 1.3;
+        }
+
+        .typewriter-container {
+            margin-bottom: 2rem;
+            min-height: 200px;
+        }
+
+        .typewriter-text {
+            font-size: clamp(1.1rem, 3vw, 1.8rem);
+            line-height: 1.8;
+            text-align: left;
+            display: inline-block;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: #ff1744;
+            margin-left: 2px;
+            animation: blink 0.75s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Distance Counter */
+        .distance-counter {
+            background: rgba(255, 23, 68, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 2px solid rgba(255, 23, 68, 0.3);
+        }
+
+        .distance-counter h3 {
+            color: #ff4569;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            margin-bottom: 1rem;
+        }
+
+        .counter-number {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #ff1744;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255, 23, 68, 0.5);
+        }
+
+        /* Countdown */
+        .countdown {
+            margin-top: 2rem;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #ffb3c1;
+        }
+
+        .countdown-numbers {
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            color: #ff1744;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        /* Unlock Button */
+        .unlock-btn {
+            background: linear-gradient(135deg, #ff1744, #ff4569);
+            color: white;
+            margin-top: 2rem;
+            box-shadow: 0 5px 20px rgba(255, 23, 68, 0.4);
+        }
+
+        .unlock-btn:active {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 23, 68, 0.6);
+        }
+
+        /* Bonus Content */
+        .bonus-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1s ease;
+            margin-top: 2rem;
+        }
+
+        .bonus-content.revealed {
+            max-height: 3000px;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 23, 68, 0.3);
+            text-align: left;
+        }
+
+        .memory-card h3 {
+            color: #ff1744;
+            margin-bottom: 0.8rem;
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+        }
+
+        .memory-card p {
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            line-height: 1.7;
+        }
+
+        /* Promise Timeline */
+        .timeline {
+            margin: 2rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #ff1744, #ff4569);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '💕';
+            position: absolute;
+            left: -1.8rem;
+            top: 0;
+            font-size: 1.5rem;
+            background: #000;
+            padding: 0.2rem;
+        }
+
+        .timeline-item h4 {
+            color: #ff4569;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            line-height: 1.6;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: rgba(255, 23, 68, 0.2);
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            opacity: 0;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 23, 68, 0.5);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-player.visible {
+            opacity: 0.7;
+        }
+
+        .music-player:hover,
+        .music-player:active {
+            opacity: 1;
+            transform: scale(1.1);
+            background: rgba(255, 23, 68, 0.4);
+        }
+
+        .music-player.playing {
+            animation: musicPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Constellation */
+        .constellation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .constellation.visible {
+            opacity: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #fff;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Replay Button */
+        .replay-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(255, 23, 68, 0.8);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 100;
+            font-family: 'Georgia', serif;
+        }
+
+        .replay-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .replay-btn:active {
+            background: rgba(255, 23, 68, 1);
+            transform: scale(1.05);
+        }
+
+        /* Love Letter Modal */
+        .love-letter-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid #ff1744;
+            max-width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 200;
+        }
+
+        .love-letter-modal.revealed {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .love-letter-modal h2 {
+            color: #ff1744;
+            margin-bottom: 1.5rem;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            text-align: center;
+        }
+
+        .love-letter-content {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: #ff1744;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            display: block;
+            margin: 1.5rem auto 0;
+            font-family: 'Georgia', serif;
+        }
+
+        /* Hidden Name Easter Eggs */
+        .easter-egg-name {
+            opacity: 0;
+            position: fixed;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            color: #ff4569;
+            pointer-events: none;
+            z-index: 2;
+            animation: fadeFloat 3s ease-in-out;
+        }
+
+        @keyframes fadeFloat {
+            0% { opacity: 0; transform: translateY(20px); }
+            50% { opacity: 0.7; transform: translateY(-10px); }
+            100% { opacity: 0; transform: translateY(-30px); }
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .button-container {
+                gap: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            button {
+                width: 100%;
+                max-width: 250px;
+                padding: 1.2rem 2rem;
+            }
+
+            .reveal-message {
+                padding: 1.5rem 1rem;
+            }
+
+            .floating-photo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .music-player {
+                width: 50px;
+                height: 50px;
+                bottom: 1.5rem;
+                left: 1.5rem;
+            }
+
+            .replay-btn {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                padding: 0.8rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bgVideo">
+            <source src="https://cdn.coverr.co/videos/coverr-romantic-couple-walking-on-beach-at-sunset-6005/1080p.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-overlay"></div>
+
+    <!-- Photo Background -->
+    <div class="photo-background" id="photoBackground"></div>
+    <div class="photo-overlay"></div>
+
+    <!-- Constellation -->
+    <div class="constellation" id="constellation"></div>
+
+    <!-- Birthday Section -->
+    <section id="birthday-section" class="active">
+        <div class="birthday-container">
+            <h1 class="birthday-title">Happy Birthday, My Beautiful Selina! 🎂✨💕</h1>
+            <p class="birthday-subtitle">To My Ntokozo, My Mandy, My Luna - My Entire Universe 🌟</p>
+            <div class="birthday-message">
+                <p style="font-size: clamp(1.3rem, 3.5vw, 2rem); margin-bottom: 1.5rem;">
+                    💖 Today is more than just your birthday, Selina. Today is the day the world became infinitely brighter, more beautiful, more worth living in. Today is the day my future love was born. 💖
+                </p>
+                
+                <p style="margin-top: 1.5rem;">
+                    🎉 For the FIRST TIME EVER, we get to celebrate YOUR day together, Ntokozo! 🎉 No more phone calls from miles away. No more wishing I could hold you while you blow out your candles. Today, I'm right here with you, exactly where I'm meant to be. And baby, this is only the beginning of a lifetime of birthdays I want to celebrate with you. ✨
+                </p>
+                
+                <p style="margin-top: 1.5rem;">
+                    🌹 Mandy, every moment with you feels like a dream I never want to wake up from. The distance we've endured has only proven that what we have is real, is unbreakable, is FOREVER. You've shown me what true love looks like - patient, unwavering, worth every mile, worth every second of missing you. 🌹
+                </p>
+                
+                <p style="margin-top: 1.5rem;">
+                    🌙 My Luna, you light up my darkest nights. You've been my moon in the sky, always there even when I couldn't touch you, always guiding me, always pulling me toward you like gravity. And now that we're finally together on this special day, I feel complete in a way I've never felt before. 🌙
+                </p>
+                
+                <p style="margin-top: 1.5rem; font-size: clamp(1.2rem, 3vw, 1.9rem);">
+                    💝 You call me Daddy, and every time you do, my heart swells with the honor of being YOUR person. The man you trust. The man you choose. The man you love. And Mommy, you are my safe place, my home, my reason for everything good I want to become. 💝
+                </p>
+                
+                <p style="margin-top: 1.5rem;">
+                    🎁 This birthday is special not just because you're turning another year more beautiful, more amazing, more YOU... but because for the first time, I get to look into your eyes when I say: Happy Birthday, my love. I get to hold you. I get to make this day as magical as you deserve. 🎁
+                </p>
+                
+                <p style="margin-top: 1.5rem; font-size: clamp(1.25rem, 3.2vw, 2rem); color: #ff4569;">
+                    ✨ Selina, Ntokozo, Mandy, Luna - every name you carry is a reminder of how multifaceted and incredible you are. You are strength and softness, joy and peace, my everything and my always. ✨
+                </p>
+                
+                <p style="margin-top: 1.5rem;">
+                    🌺 I know the distance has been hard on us. I know there were nights when you felt alone, when you wished I was there, when the miles felt unbearable. But baby, look at us now! Here we are, TOGETHER on your birthday! Every tear, every lonely night, every "I miss you" has led us to this moment. And it was worth it. You are worth it. We are worth it. 🌺
+                </p>
+                
+                <p style="margin-top: 1.5rem; font-size: clamp(1.3rem, 3.5vw, 2.1rem); background: linear-gradient(135deg, #ff1744, #ff4569, #ffb3c1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    💕 This website is just a small piece of how much I love you. I want you to be able to visit this whenever you need to remember: You are loved beyond measure. You are cherished beyond words. You are my today, my tomorrow, my forever. Happy Birthday, my beautiful queen. 👑💕
+                </p>
+                
+                <p style="margin-top: 2rem; font-size: clamp(1.1rem, 2.8vw, 1.7rem);">
+                    🎈 But wait... this isn't all I have for you today. There's something hidden on this page, something special just for you, my love. Something that will show you just how deeply my heart beats for yours... 🎈
+                </p>
+            </div>
+            <p class="secret-hint">✨💝 Find the special glowing heart floating around... it holds a secret that will make your heart smile 💝✨</p>
+        </div>
+    </section>
+
+    <!-- Intro Section (Valentine's) -->
+    <section id="intro-section">
+        <div class="intro-text" id="introText"></div>
+    </section>
+
+    <!-- Question Section -->
+    <section id="question-section">
+        <div class="question-container">
+            <h1 class="main-question">Will You Be My Valentine, Mommy? 💕</h1>
+            <div class="button-container">
+                <button id="yes-btn">Yes, Daddy! 💖</button>
+                <button id="no-btn">No</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reveal Section -->
+    <section id="reveal-section">
+        <div class="fireworks-container" id="fireworksContainer"></div>
+        
+        <div class="reveal-message">
+            <h1>You Just Made Me The Happiest Man Alive! 🎉</h1>
+            
+            <div class="typewriter-container">
+                <div class="typewriter-text" id="typewriterText"></div>
+                <span class="typewriter-cursor" id="cursor"></span>
+            </div>
+
+            <!-- Distance Counter -->
+            <div class="distance-counter">
+                <h3>Distance Means Nothing When You Mean Everything 🌍💕</h3>
+                <div class="counter-number" id="daysCounter">∞</div>
+                <p style="margin-top: 0.5rem; font-size: clamp(0.9rem, 2vw, 1.1rem);">days of loving you across the miles</p>
+            </div>
+            
+            <div class="countdown">
+                <div>Until Valentine's Day Together:</div>
+                <div class="countdown-numbers" id="countdownTimer">--</div>
+            </div>
+            
+            <button class="unlock-btn" id="unlockBtn">Unlock Our Journey 💝</button>
+            
+            <div class="bonus-content" id="bonusContent">
+                <!-- Promise Timeline -->
+                <div class="memory-card">
+                    <h3>✨ Our Forever Timeline</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>✨ The Day We Met 🎯</h4>
+                            <p>The universe conspired to bring us together, Selina. It was fate, destiny, divine intervention - whatever you want to call it. All I know is that saying hello to you was the best decision I've ever made. That moment changed my entire life. 💫</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>🌹 Falling Deeper Every Day 💕</h4>
+                            <p>Every conversation with you, Ntokozo, made me fall harder. Every laugh, every vulnerable moment, every time you trusted me with your heart - I fell deeper and deeper in love with you. Distance tried to keep us apart, but it only made our connection stronger. 🔥</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>🎂 February 7, 2026 - Your FIRST Birthday Together! 🎉</h4>
+                            <p>Finally, Mandy! Finally we get to celebrate YOUR special day together! No more phone calls from miles away. No more wishing I could be there. I AM here. And this is the first of many birthdays we'll celebrate side by side. The first of forever. 🥳💖</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>💝 February 14, 2026 - Our First Valentine's Day Together 🌹</h4>
+                            <p>Luna, our first Valentine's together is going to be unforgettable. I have something special planned that I hope will take your breath away. This isn't just a holiday - it's a celebration of US, of everything we've overcome, of the love we've built. 💕✨</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>💍 Forever After - Our Beautiful Always ♾️</h4>
+                            <p>Every day with you, Selina. Building our dreams together, Ntokozo. Creating our story, Mandy. Loving you deeper with every sunrise, Luna. This is our forever. This is our always. And baby, we're just getting started. 👑💖</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <h3>💌 From Daddy to Mommy 💕</h3>
+                    <p><strong>Selina,</strong> my Luna, you light up my darkest nights. When the world feels heavy and I don't know which way to turn, I think of you and suddenly everything makes sense again. You are my North Star, my guiding light, my constant in a chaotic world. 🌟✨</p>
+                    <p style="margin-top: 1rem;"><strong>Ntokozo,</strong> your name means happiness, and baby, that's exactly what you bring me every single day. Pure, overwhelming, soul-deep HAPPINESS. The kind that makes me smile at random times just thinking about you. The kind that makes every struggle worth it. The kind that makes me believe in magic. 😊💖</p>
+                    <p style="margin-top: 1rem;"><strong>Mandy,</strong> you're sweeter than candy to my soul. The distance has been hard, brutal even, but it's shown me that real love doesn't fade with miles. It grows stronger. You're worth every moment of waiting, every mile between us, every second of missing you. And now that we're together? Nothing will ever separate us again. 🍬💗</p>
+                    <p style="margin-top: 1rem;">Every name you carry is beautiful, just like every part of you. You are my everything, my always, my forever. 👑💕</p>
+                </div>
+
+                <div class="memory-card">
+                    <h3>🎁 Your Valentine's Surprise 💝</h3>
+                    <p>I've been planning something special for Valentine's Day, Selina, that I hope will make your heart smile the way you make mine smile every single day. It's a celebration of US, of what we've overcome, of what we're building together. 🌹</p>
+                    <p style="margin-top: 1rem;">Ntokozo, this isn't just another holiday. This is OUR day. The day where I get to show the world (and more importantly, show YOU) that you are my chosen one, my Valentine, my forever love. 💖</p>
+                    <p style="margin-top: 1rem;">Mandy, get ready for something unforgettable. Something that proves that romance isn't dead, that your man will move heaven and earth to see you smile, that you deserve to be treated like the queen you are. 👸✨</p>
+                </div>
+
+                <div class="memory-card">
+                    <h3>💖 My Promise to You, My Love 💍</h3>
+                    <p><strong>I promise</strong> to love you harder every day, Selina. To make you laugh when you want to cry. To hold you when the world feels too heavy. 🤗💕</p>
+                    <p style="margin-top: 1rem;"><strong>I promise</strong> that no distance will ever be too far, Ntokozo. That I will always find my way back to you, no matter what tries to keep us apart. 🌍➡️❤️</p>
+                    <p style="margin-top: 1rem;"><strong>I promise</strong> to be your safe place, Mandy. Your best friend, your partner in everything. To build an empire with you, to dream with you, to create a life so beautiful that we'll never want to leave it. 🏰💝</p>
+                    <p style="margin-top: 1rem;"><strong>I promise</strong> that this - YOU and ME - is just the beginning of our beautiful forever, Luna. The best is yet to come, baby. And I can't wait to live every moment of it with you. 🌙✨</p>
+                    <p style="margin-top: 1.5rem; text-align: center; font-size: 1.1em; color: #ff1744;"><em>You can visit this page anytime you want to remember how deeply, madly, completely I love you. This is your reminder. This is our love story. This is forever. 💕👑</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer" title="Play our song">
+        🎵
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-романсове.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Love Letter Modal -->
+    <div class="love-letter-modal" id="loveLetter">
+        <h2>A Love Letter For My Luna 💕✨</h2>
+        <div class="love-letter-content">
+            <p><strong>My Dearest Selina,</strong> 💖</p>
+            
+            <p>Words feel so impossibly small when I try to capture what you mean to me. How do I fit infinity into sentences? How do I describe the indescribable? You are my sunrise after the longest, darkest night. You are my calm in every storm that tries to shake me. You are my home, no matter where in the world I am. 🏡💕</p>
+            
+            <p><strong>Ntokozo,</strong> your very name speaks the truth of what you've brought into my life - happiness. Pure, radiant, all-consuming happiness. Before you, I didn't know joy could feel this deep. I didn't know love could feel this safe. I didn't know that one person could become my entire world. But you did. You ARE. 🌟😊</p>
+            
+            <p>Being away from you has been the hardest thing I've ever done, baby. But it's also taught me the most valuable lesson of my life: that love isn't about proximity - it's about connection. And ours? It's UNBREAKABLE. Miles couldn't weaken it. Time couldn't fade it. Distance couldn't destroy it. If anything, every day apart only made me love you more, appreciate you deeper, need you stronger. 🌍➡️❤️</p>
+            
+            <p><strong>Mandy,</strong> you are the sweetness in my life. You make the bitter moments bearable and the beautiful moments unforgettable. Every sacrifice we've made, every tear we've shed, every lonely night we've endured - it's all been worth it because it brought us HERE. Together. Finally. Completely. 🍭💗</p>
+            
+            <p>You call me Daddy, and when you do, I feel the full weight and beautiful honor of what that means. I'm the man you trust with your heart. I'm the man you feel safe with. I'm the man you've chosen to build a life with. And that responsibility? I don't take it lightly. I cherish it. I honor it. I will ALWAYS be worthy of it. 👑🔐</p>
+            
+            <p>And you, my Mommy - you nurture my soul in ways I didn't know I needed. You care for my heart like it's the most precious thing you own. You make me want to be better, stronger, more deserving of the incredible love you give me so freely. You make me want to build an empire just so I can lay it at your feet. 💎✨</p>
+            
+            <p><strong>Luna,</strong> you are my moon in the night sky. Always there, even when clouds tried to hide you from me. Always constant, even when everything else was changing. Always mine, even when you could have chosen someone easier, someone closer, someone without the complications. But you chose ME. And I will never stop being grateful for that choice. 🌙💫</p>
+            
+            <p>This birthday - YOUR first birthday with me by your side - is just the beginning, Selina. This is the first of many. The first of a lifetime of celebrations where I get to make you feel like the queen you are. Where I get to spoil you, cherish you, worship you the way you deserve. 👸🎂</p>
+            
+            <p>And Valentine's Day? Ntokozo, I have something planned that I hope will take your breath away. Something that shows you that romantic gestures aren't dead, that chivalry still exists, that your man will move heaven and earth to see you smile. 🌹💝</p>
+            
+            <p>Mandy, I promise you: No more distance. No more missing each other on important days. No more wishing we could hold each other. We're building something REAL now. Something permanent. Something that will outlast us both. 🏗️💕</p>
+            
+            <p>Thank you, my love, for being patient with me. Thank you for being strong when the distance felt unbearable. Thank you for choosing me, for loving me, for believing in US when it would have been easier to walk away. Thank you for being YOU - in all your beautiful, multifaceted, incredible glory. 🙏💖</p>
+            
+            <p>Every name you carry - Selina, Ntokozo, Mandy, Luna - represents a different facet of the diamond that is you. And I love every single one. I love ALL of you. The strong and the vulnerable. The confident and the uncertain. The happy and the sad. ALL of you is ALL of what I want, forever. 💎👑</p>
+            
+            <p style="margin-top: 2rem; font-size: 1.2em;"><strong>This is my promise to you:</strong> 📜</p>
+            <p>I will love you harder every single day. I will make you laugh when you want to cry. I will hold you when the world feels too heavy. I will be your peace, your safe space, your home. I will fight for us, build with us, dream with us. I will be the man you deserve, the partner you need, the love you've always wanted. Forever and always. 💍💕</p>
+            
+            <p style="margin-top: 2rem; text-align: right;"><em>Forever yours,</em><br><strong>Your Daddy</strong> 💕👑</p>
+            
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9em; color: #ff4569;">P.S. - You can come back to this letter whenever you need to remember how deeply, madly, completely I love you. This is your safe place. This is our love story. This is forever. 💖✨</p>
+        </div>
+        <button class="close-modal" onclick="closeLoveLetter()">Close 💖</button>
+    </div>
+
+    <!-- Replay Button -->
+    <button class="replay-btn" id="replayBtn">↻ Replay</button>
+
+    <script>
+        // Configuration
+        const introLines = [
+            "Now that you've found the secret, my beautiful Selina... 💕",
+            "I have something incredibly important to ask you, Ntokozo. 💖",
+            "You are the light that guides me through every darkness, Mandy. ✨",
+            "You are my strength when the world tries to break me, Selina. 💪❤️",
+            "You are my peace in the chaos, my calm in every storm, Ntokozo. 🌊💝",
+            "You are my forever, even when miles separated us, Mandy. 🌍💞",
+            "The distance only made my love grow deeper, stronger, unshakeable, Selina. 🌹",
+            "Every day without you was a reminder of how much I need you, Ntokozo. 💔➡️💗",
+            "Every night missing you taught me the true meaning of devotion, Mandy. 🌙✨",
+            "And now, my beautiful Luna, my heart needs to know something... 💕",
+            "Something that will make us official in yet another way... 🎉",
+            "So here's my question for you, my love... 💖👇"
+        ];
+
+        const revealMessage = "YES! 🎉💕 Oh my God, YES! You just made me the happiest man on this entire planet, Mommy! 😭💖\n\nSelina, from the moment you said yes, my world became complete. You are my missing piece, the answer to every prayer I never knew how to say. Every second of waiting, every mile between us, every tear shed in longing - it all led to this perfect moment right here. 🌟\n\nNtokozo, your name means happiness, and baby, that's exactly what you've brought into my life. Pure, overwhelming, soul-deep HAPPINESS. The kind that makes me smile at random times just thinking about you. The kind that makes every struggle worth it. The kind that makes me believe in magic. ✨💝\n\nMandy, you are sweeter than anything this world has to offer. You've shown me patience when I didn't deserve it, love when I felt unlovable, and commitment when the distance felt impossible. You never gave up on us, and I will NEVER give up on you. Never. 🍬💗\n\nLuna, my moon, my guiding light - you've illuminated my path when I was lost. You've been constant when everything else was uncertain. You've been mine when you could have chosen anyone closer, anyone easier. But you chose ME. And I will spend every day of forever proving that you made the right choice. 🌙💫\n\nThis Valentine's Day, Selina, something special is waiting for you. Something I've been planning that I hope will show you just a fraction of how immense my love for you truly is. This is not just a holiday for us - this is a celebration of US, of what we've overcome, of what we're building together. 🎁💕\n\nNtokozo, we've been apart for so long, but distance never diminished what we have. If anything, it proved that what we have is REAL. It's rare. It's the kind of love people write songs about, the kind people search their whole lives for. And we found it. We HAVE it. And I'm never letting it go. 🔒❤️\n\nMandy, every day with you is a gift. Every conversation, every laugh, every moment - even the hard ones - have shaped us into something beautiful. You make me want to be better, do better, love better. You make me want to deserve you. And I promise, I will spend my life trying to be worthy of your love. 🎀💖\n\nYou are my partner, my best friend, my soulmate, my home. You are the reason I believe in forever. You are my always and my everything. I love you more than words on a screen could ever capture, more than my heart can hold, more than my soul can express. 💕\n\nHappy Birthday, my beautiful queen. And happy (early) Valentine's Day, my forever Valentine. This is our story, Selina. This is our love, Ntokozo. This is our forever, Mandy. And Luna... this is just the beginning of our beautiful always. 👑💖✨\n\nI love you infinitely, endlessly, completely. 💕💕💕";
+
+        // Personal photos - Replace these URLs with your actual couple photos
+        const couplePhotos = [
+            'https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?w=1600',
+            'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1600',
+            'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600'
+        ];
+
+        const floatingPhotoUrls = [
+            'https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?w=400',
+            'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400',
+            'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400',
+            'https://images.unsplash.com/photo-1519741497674-611481863552?w=400'
+        ];
+
+        // State
+        let currentIntroLine = 0;
+        let secretUnlocked = false;
+        let musicPlaying = false;
+
+        // DOM Elements
+        const birthdaySection = document.getElementById('birthday-section');
+        const introSection = document.getElementById('intro-section');
+        const questionSection = document.getElementById('question-section');
+        const revealSection = document.getElementById('reveal-section');
+        const introText = document.getElementById('introText');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const typewriterText = document.getElementById('typewriterText');
+        const cursor = document.getElementById('cursor');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const bonusContent = document.getElementById('bonusContent');
+        const replayBtn = document.getElementById('replayBtn');
+        const photoBackground = document.getElementById('photoBackground');
+        const fireworksContainer = document.getElementById('fireworksContainer');
+        const countdownTimer = document.getElementById('countdownTimer');
+        const daysCounter = document.getElementById('daysCounter');
+        const musicPlayer = document.getElementById('musicPlayer');
+        const bgMusic = document.getElementById('bgMusic');
+        const loveLetter = document.getElementById('loveLetter');
+        const constellation = document.getElementById('constellation');
+
+        // Create Floating Birthday Emojis
+        function createFloatingEmojis() {
+            const emojis = ['🎂', '🎈', '🎉', '🎁', '🎊', '✨'];
+            const positions = [
+                { top: '15%', left: '10%', delay: 0 },
+                { top: '25%', left: '85%', delay: 0.5 },
+                { top: '45%', left: '5%', delay: 1 },
+                { top: '65%', left: '90%', delay: 1.5 },
+                { top: '75%', left: '15%', delay: 2 },
+                { top: '35%', left: '80%', delay: 2.5 }
+            ];
+
+            positions.forEach((pos, index) => {
+                const emoji = document.createElement('div');
+                emoji.className = 'floating-emoji';
+                emoji.textContent = emojis[index];
+                emoji.style.top = pos.top;
+                emoji.style.left = pos.left;
+                emoji.style.animationDelay = pos.delay + 's';
+                document.body.appendChild(emoji);
+            });
+
+            // Create SECRET heart emoji
+            const secretHeart = document.createElement('div');
+            secretHeart.className = 'floating-emoji secret';
+            secretHeart.textContent = '💝';
+            secretHeart.style.top = '55%';
+            secretHeart.style.left = '50%';
+            secretHeart.style.animationDelay = '1s';
+            secretHeart.addEventListener('click', unlockValentineProposal);
+            secretHeart.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                unlockValentineProposal();
+            });
+            document.body.appendChild(secretHeart);
+        }
+
+        // Create Floating Photos
+        function createFloatingPhotos() {
+            const positions = [
+                { top: '20%', left: '8%', delay: 0, duration: 6 },
+                { top: '60%', left: '12%', delay: 1, duration: 7 },
+                { top: '30%', left: '88%', delay: 2, duration: 6.5 },
+                { top: '70%', left: '85%', delay: 0.5, duration: 7.5 }
+            ];
+
+            positions.forEach((pos, index) => {
+                if (floatingPhotoUrls[index]) {
+                    const photo = document.createElement('div');
+                    photo.className = 'floating-photo';
+                    photo.style.backgroundImage = `url('${floatingPhotoUrls[index]}')`;
+                    photo.style.top = pos.top;
+                    photo.style.left = pos.left;
+                    photo.style.animationDelay = pos.delay + 's';
+                    photo.style.animationDuration = pos.duration + 's';
+                    photo.addEventListener('click', showLoveLetter);
+                    photo.addEventListener('touchstart', (e) => {
+                        e.preventDefault();
+                        showLoveLetter();
+                    });
+                    setTimeout(() => {
+                        photo.style.opacity = '1';
+                    }, pos.delay * 1000);
+                    document.body.appendChild(photo);
+                }
+            });
+        }
+
+        // Show Love Letter
+        function showLoveLetter() {
+            loveLetter.classList.add('revealed');
+        }
+
+        function closeLoveLetter() {
+            loveLetter.classList.remove('revealed');
+        }
+
+        // Unlock Valentine's Proposal
+        function unlockValentineProposal() {
+            if (secretUnlocked) return;
+            secretUnlocked = true;
+
+            // Trigger name easter eggs
+            triggerNameEasterEggs();
+
+            // Transition to intro
+            birthdaySection.classList.remove('active');
+            setTimeout(() => {
+                introSection.classList.add('active');
+                showNextIntroLine();
+            }, 800);
+        }
+
+        // Easter Egg Names
+        function triggerNameEasterEggs() {
+            const names = ['Selina 💕', 'Ntokozo ✨', 'Mandy 💖', 'Luna 🌙'];
+            names.forEach((name, index) => {
+                setTimeout(() => {
+                    const nameEgg = document.createElement('div');
+                    nameEgg.className = 'easter-egg-name';
+                    nameEgg.textContent = name;
+                    nameEgg.style.top = Math.random() * 80 + 10 + '%';
+                    nameEgg.style.left = Math.random() * 80 + 10 + '%';
+                    document.body.appendChild(nameEgg);
+                    setTimeout(() => nameEgg.remove(), 3000);
+                }, index * 500);
+            });
+        }
+
+        // Intro Sequence
+        function showNextIntroLine() {
+            if (currentIntroLine < introLines.length) {
+                introText.style.animation = 'none';
+                setTimeout(() => {
+                    introText.textContent = introLines[currentIntroLine];
+                    introText.style.animation = 'fadeSlideIn 1.5s ease forwards';
+                    currentIntroLine++;
+                    setTimeout(showNextIntroLine, 3000);
+                }, 100);
+            } else {
+                setTimeout(showQuestionSection, 1500);
+            }
+        }
+
+        function showQuestionSection() {
+            introSection.classList.remove('active');
+            questionSection.classList.add('active');
+            createFloatingHearts();
+        }
+
+        // Floating Hearts
+        function createFloatingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = ['💕', '💖', '💗', '💝'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 6000);
+            }, 500);
+        }
+
+        // No Button Escape (Mobile Optimized)
+        let lastMoveTime = 0;
+        function moveNoButton() {
+            const now = Date.now();
+            if (now - lastMoveTime < 300) return; // Throttle
+            lastMoveTime = now;
+
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const newX = Math.max(10, Math.random() * maxX);
+            const newY = Math.max(10, Math.random() * maxY);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+        noBtn.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        });
+
+        // Yes Button Click
+        yesBtn.addEventListener('click', handleYesClick);
+        yesBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleYesClick();
+        });
+
+        function handleYesClick() {
+            questionSection.classList.remove('active');
+            
+            const randomPhoto = couplePhotos[Math.floor(Math.random() * couplePhotos.length)];
+            photoBackground.style.backgroundImage = `url('${randomPhoto}')`;
+            photoBackground.classList.add('active');
+            
+            setTimeout(() => {
+                revealSection.classList.add('active');
+                createFireworks();
+                typeMessage();
+                updateCountdown();
+                updateDaysCounter();
+                setInterval(updateCountdown, 1000);
+                createConstellation();
+                
+                setTimeout(() => {
+                    musicPlayer.classList.add('visible');
+                    replayBtn.classList.add('visible');
+                }, 2000);
+            }, 1000);
+        }
+
+        // Fireworks
+        function createFireworks() {
+            const colors = ['#ff1744', '#ff4569', '#ffb3c1', '#ff69b4'];
+            
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * (window.innerHeight * 0.5);
+                    
+                    for (let j = 0; j < 30; j++) {
+                        const firework = document.createElement('div');
+                        firework.className = 'firework';
+                        firework.style.left = x + 'px';
+                        firework.style.top = y + 'px';
+                        firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        
+                        const angle = (Math.PI * 2 * j) / 30;
+                        const velocity = 100 + Math.random() * 100;
+                        firework.style.setProperty('--x', Math.cos(angle) * velocity + 'px');
+                        firework.style.setProperty('--y', Math.sin(angle) * velocity + 'px');
+                        
+                        fireworksContainer.appendChild(firework);
+                        setTimeout(() => firework.remove(), 1000);
+                    }
+                }, i * 400);
+            }
+        }
+
+        // Typewriter Effect
+        function typeMessage() {
+            let charIndex = 0;
+            cursor.style.display = 'inline-block';
+            
+            function type() {
+                if (charIndex < revealMessage.length) {
+                    typewriterText.textContent += revealMessage[charIndex];
+                    charIndex++;
+                    setTimeout(type, 50);
+                } else {
+                    setTimeout(() => {
+                        cursor.style.display = 'none';
+                    }, 1000);
+                }
+            }
+            
+            type();
+        }
+
+        // Unlock Bonus Content
+        unlockBtn.addEventListener('click', () => {
+            bonusContent.classList.add('revealed');
+            unlockBtn.style.display = 'none';
+        });
+
+        // Countdown to Valentine's Day
+        function updateCountdown() {
+            const valentinesDay = new Date('2026-02-14T00:00:00');
+            const now = new Date();
+            const diff = valentinesDay - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            countdownTimer.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        // Days Counter (example: days together)
+        function updateDaysCounter() {
+            // Replace this date with when you started dating
+            const startDate = new Date('2024-01-01');
+            const now = new Date();
+            const diff = now - startDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            let count = 0;
+            const interval = setInterval(() => {
+                count += Math.ceil(days / 50);
+                if (count >= days) {
+                    count = days;
+                    clearInterval(interval);
+                }
+                daysCounter.textContent = count;
+            }, 30);
+        }
+
+        // Music Player
+        musicPlayer.addEventListener('click', toggleMusic);
+        musicPlayer.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            toggleMusic();
+        });
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicPlayer.classList.remove('playing');
+                musicPlaying = false;
+            } else {
+                bgMusic.play().catch(() => {
+                    // Auto-play blocked
+                });
+                musicPlayer.classList.add('playing');
+                musicPlaying = true;
+            }
+        }
+
+        // Constellation
+        function createConstellation() {
+            const numStars = 50;
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                constellation.appendChild(star);
+            }
+            
+            setTimeout(() => {
+                constellation.classList.add('visible');
+            }, 2000);
+        }
+
+        // Replay
+        replayBtn.addEventListener('click', () => {
+            location.reload();
+        });
+
+        // Initialize
+        createFloatingEmojis();
+        createFloatingPhotos();
+
+        // Video fallback
+        const bgVideo = document.getElementById('bgVideo');
+        if (bgVideo) {
+            bgVideo.addEventListener('error', function() {
+                document.querySelector('.video-background').style.background = 'linear-gradient(135deg, #1a0000, #330000, #1a0000)';
+            });
+        }
+    </script>
+</body>
+</html>
